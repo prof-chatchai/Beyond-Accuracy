@@ -125,7 +125,8 @@ def cross_site_alerts(X, y, tex):
 
 
 def main():
-    X, y, tex = kc.load()
+    kc.FAMILIES.pop("deep_ensemble", None)
+    X, y, tex, _ = kc.load()
     tnu = nurse_tiers()
     print("nurse==expert tier agreement:", float((tnu == tex).mean()))
     rs = random_split_rows(X, y, tex, tnu)

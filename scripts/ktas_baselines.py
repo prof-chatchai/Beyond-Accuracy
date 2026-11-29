@@ -43,7 +43,8 @@ def cost(y, p, tl, thr, defer):
 
 
 def main():
-    X, y, tex = kc.load()
+    kc.FAMILIES.pop("deep_ensemble", None)
+    X, y, tex, _ = kc.load()
     tnu = kr.nurse_tiers()
     idx = np.arange(len(y))
     strat = np.array([f"{t}_{v}" for t, v in zip(tex, y)])

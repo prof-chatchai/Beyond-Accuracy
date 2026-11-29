@@ -139,7 +139,8 @@ def operators(X, y, tiers):
 
 
 def main():
-    X, y, tiers = load()
+    FAMILIES.pop("deep_ensemble", None)
+    X, y, tiers, _ = load()
     site = X["regional_ed"].values
     cs = cross_site(X, y, tiers, site)
     cs.to_csv(OUT / "ktas_cross_site_seed.csv", index=False)
