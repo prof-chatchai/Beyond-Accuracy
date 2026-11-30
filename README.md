@@ -70,6 +70,16 @@ Outputs written to `results/`:
 | `metrics_by_tier.csv` | Per-tier ECE / AURC / harm breakdown |
 | `governance_gates.csv` | Five-gate verdict outcome and score |
 
+## Audit experiments
+
+The release-gate audit uses these drivers in addition to the ones above (protocol: `docs/PROTOCOL.md`).
+
+- `scripts/confirm_revised_rule.py`: revised rule on new cohorts, seeds 142-161 (`results/confirmation/`).
+- `scripts/relative_harm_gate.py`: reference-relative harm gate, re-scoring only.
+- `scripts/ktas_nurse_predictor.py`: admission models without and with the nurse triage level.
+
+The real-data scripts now include the nurse triage level as a predictor. The analysis without it was the one first specified and is kept in `results/ktas_nurse_predictor_seed.csv` (arm `without`).
+
 ## Results and figures
 
 The repository ships computed metrics plus the figure *source* scripts rather than rendered binaries: `figures/*.py` draw the schematic diagrams (conceptual framework, pipelines, lifecycle) and the data panels (coverage–risk curve, tier-stratified harm, calibration/XAI). The data panels and the graphical abstract read their numbers at run time from `results/eval_results.json`, so they always track `run_all.py`'s computed outputs — nothing is hardcoded, and the scripts write into `figures/` (not an external path). The rendered outputs are git-ignored; regenerate them with `python figures/generate_figures.py` (run `python run_all.py` first). The numbers a reader should rely on live in `results/`; the findings below reference those computed CSV/JSON outputs.

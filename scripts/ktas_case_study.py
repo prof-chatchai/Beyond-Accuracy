@@ -16,8 +16,10 @@ operation from the ED (Disposition 2,3,5,6,7); y = 0 for discharge or discharge 
 advice (1,4). Predictors are the triage-time variables only (site, sex, age, crowding,
 arrival mode, injury, mental status, pain, NRS, SBP, DBP, HR, RR, BT, SpO2). The expert
 KTAS level is NOT a predictor: it defines the urgency tier used for stratification
-(High = KTAS 1-2, Medium = 3, Low = 4-5). Nurse KTAS, diagnosis, length of stay and the
-mistriage labels are excluded (post-triage or label-derived).
+(High = KTAS 1-2, Medium = 3, Low = 4-5). The nurse KTAS level, recorded at triage, is a
+predictor (compare scripts/ktas_nurse_predictor.py, which also fits the models without it).
+Diagnosis, length of stay and the mistriage labels are excluded (post-triage or label-derived).
+For --outcome=undertriage the nurse level is part of the label definition.
 
 Pipeline (same as run_all.py, constants unchanged)
 ------------------------------------------------
@@ -121,6 +123,7 @@ def load():
     for c in num:
         X[f"{c}_missing"] = d[c].isna().astype(int)
         X[c] = d[c]
+    X["nurse_ktas"] = d["KTAS_RN"].astype(float)  # recorded at triage
     X = X.loc[:, X.std() > 0]
     if OUTCOME == "admission":        # ward, ICU, transfer, death, operation
         y = d["Disposition"].isin([2, 3, 5, 6, 7]).astype(int).values

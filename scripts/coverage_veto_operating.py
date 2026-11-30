@@ -12,7 +12,7 @@ from scipy.stats import beta
 ALPHA, EPS, R = 0.10, 0.02, 200_000
 rng = np.random.default_rng(0)
 rows = []
-for n in (126, 317, 1800):
+for n in (126, 317, 1500):
     l = int(np.ceil((n + 1) * (1 - ALPHA)))
     cov = rng.beta(l, n + 1 - l, R)
     k = rng.binomial(n, cov)

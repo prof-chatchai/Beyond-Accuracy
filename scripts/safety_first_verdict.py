@@ -64,7 +64,7 @@ st = pd.read_csv(R / "operator_stress_seed.csv")
 clean = st[st.operator == "clean"][["seed", "model", "conformal_cov"]]
 syn = rob.merge(clean, on=["seed", "model"], how="inner").merge(ms, on=["seed", "model"], how="left")
 for _, r in syn.iterrows():
-    v, f = verdict(None, r.ltt_certified_High, r.ece_high, r.conformal_cov, 1800,
+    v, f = verdict(None, r.ltt_certified_High, r.ece_high, r.conformal_cov, 1500,
                    None if pd.isna(r.aurc_high) else r.aurc_high)
     rows.append(dict(substrate="simulator", outcome="escalation", model=r.model, seed=r.seed,
                      operator="clean", level=0.0, verdict_old="", verdict_new=v, flags=f))
@@ -72,7 +72,7 @@ for _, r in syn.iterrows():
 # perturbed inputs: no certificate exists for the perturbed regime (it was computed on clean
 # calibration data), so V1 cannot be passed; V2/V3 are reported to show which vetoes fire anyway.
 for _, r in st[st.operator != "clean"].iterrows():
-    v, f = verdict(None, False, r.ece_high, r.conformal_cov, 1800, r.aurc_high)
+    v, f = verdict(None, False, r.ece_high, r.conformal_cov, 1500, r.aurc_high)
     rows.append(dict(substrate="simulator", outcome="escalation", model=r.model, seed=r.seed,
                      operator=r.operator, level=r.level, verdict_old="", verdict_new=v, flags=f))
 
