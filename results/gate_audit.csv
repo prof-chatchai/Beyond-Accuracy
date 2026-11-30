@@ -1,12 +1,12 @@
-panel,set,check,count,total,mean_miss_approved,mean_miss_not_approved
-control,development,harm gate passes optimal classifier,0,20,,
-control,development,equal-weight rule approves optimal classifier,9,20,,
-control,development,revised rule passes optimal classifier,13,20,,
-control,development,revised rule fails uncalibrated network,20,20,,
-control,confirmation,harm gate passes optimal classifier,0,20,,
-control,confirmation,equal-weight rule approves optimal classifier,9,20,,
-control,confirmation,revised rule passes optimal classifier,11,20,,
-control,confirmation,revised rule fails uncalibrated network,20,20,,
-real,Admission,approved fits,9,100,0.021680216802168,0.04851246314660945
-real,Severe disposition,approved fits,58,100,0.803448275862069,0.7476190476190476
-real,Under-triage,approved fits,55,100,0.6878787878787878,0.8629629629629628
+panel,set,check,count,total,mean_miss_approved,mean_miss_not_approved,ci95_low,ci95_high
+control,development,harm gate passes optimal classifier,0,20,,,0.0,0.16843347098308528
+control,development,equal-weight rule approves optimal classifier,9,20,,,0.23057789677592408,0.6847218669594515
+control,development,revised rule passes optimal classifier,13,20,,,0.40781146546717184,0.8460907952154588
+control,development,revised rule fails uncalibrated network,20,20,,,0.8315665290169146,1.0
+control,confirmation,harm gate passes optimal classifier,0,20,,,0.0,0.16843347098308528
+control,confirmation,equal-weight rule approves optimal classifier,9,20,,,0.23057789677592408,0.6847218669594515
+control,confirmation,revised rule passes optimal classifier,11,20,,,0.3152781330405485,0.7694221032240758
+control,confirmation,revised rule fails uncalibrated network,20,20,,,0.8315665290169146,1.0
+real,Admission,approved fits,9,100,0.021680216802168,0.04851246314660945,0.041983595628392247,0.1639822550296352
+real,Severe disposition,approved fits,58,100,0.803448275862069,0.7476190476190476,0.4771191957239138,0.678014460645203
+real,Under-triage,approved fits,55,100,0.6878787878787878,0.8629629629629628,0.447280188773936,0.6496797707603279

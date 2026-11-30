@@ -41,6 +41,9 @@ for suffix, name in (("", "Admission"), ("_severe", "Severe\ndisposition"), ("_u
                      mean_miss_not_approved=float(k.fnr_high_framework[~ok].mean())))
     fits.append((name, k.fnr_high_framework[ok].to_numpy(), k.fnr_high_framework[~ok].to_numpy()))
 t = pd.DataFrame(rows)
+from scipy.stats import beta  # noqa: E402
+t["ci95_low"] = [0.0 if k == 0 else beta.ppf(0.025, k, n - k + 1) for k, n in zip(t["count"], t.total)]
+t["ci95_high"] = [1.0 if k == n else beta.ppf(0.975, k + 1, n - k) for k, n in zip(t["count"], t.total)]
 t.to_csv(R / "gate_audit.csv", index=False)
 
 plt.rcParams.update({"font.size": 8, "pdf.fonttype": 42, "axes.spines.top": False, "axes.spines.right": False})

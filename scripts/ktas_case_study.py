@@ -92,7 +92,9 @@ FAMILIES = {
     "logistic_regression": lambda s: make_pipeline(
         StandardScaler(), LogisticRegression(max_iter=2000, random_state=s)),
     "random_forest": lambda s: CalibratedClassifierCV(
-        RandomForestClassifier(n_estimators=300, max_depth=12, random_state=s, n_jobs=-1),
+        # n_jobs=1: parallel prediction sums trees in a varying order, which flips near-tied
+        # occlusion importances and made explanation stability differ by up to 0.006 between runs
+        RandomForestClassifier(n_estimators=300, max_depth=12, random_state=s, n_jobs=1),
         method="isotonic", cv=3),
     "gradient_boosting": lambda s: GradientBoostingClassifier(random_state=s),
     "mlp_calibrated": lambda s: CalibratedClassifierCV(

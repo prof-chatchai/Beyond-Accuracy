@@ -50,14 +50,24 @@ def conformal(p_cal, y_cal, p_te, y_te):
     return float(covered.mean()), float((in1.astype(int) + in0.astype(int)).mean())
 
 
+def split(y, seed):
+    """The 50/25/25 train/calibration/test split shared with the family sweeps."""
+    idx = np.arange(len(y))
+    tr, rest = train_test_split(idx, test_size=0.5, random_state=seed, stratify=y)
+    cal, te = train_test_split(rest, test_size=0.5, random_state=seed, stratify=y[rest])
+    return tr, cal, te
+
+
 def one_seed(seed: int) -> dict:
     run_all.N_PER_TIER = N_PER_TIER
     X, y, cols, tiers = run_all.build_cohort()
     p_true = np.array(run_all.LAST_TRUE_PROB)
     assert len(p_true) == len(y)
-    idx = np.arange(len(y))
-    tr, rest = train_test_split(idx, test_size=0.5, random_state=seed, stratify=y)
-    cal, te = train_test_split(rest, test_size=0.5, random_state=seed, stratify=y[rest])
+    return score(seed, y, tiers, p_true)
+
+
+def score(seed, y, tiers, p_true) -> dict:
+    tr, cal, te = split(y, seed)
     p, yt, tt = p_true[te], y[te], tiers[te]
     tl = np.array([t.lower() for t in tt])
     hi = tt == "High"
