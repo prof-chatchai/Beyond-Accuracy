@@ -1,0 +1,22 @@
+# Python 3.11.15 on Windows 10
+numpy==2.4.6
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.9.0
+shap==0.51.0
+xgboost==3.2.0
+lightgbm==4.7.0
+statsmodels==0.15.0
+openpyxl==3.1.5
+matplotlib==3.11.1
+pillow==12.2.0
+pyyaml==6.0.3
+tqdm==4.67.3
+pydantic==2.13.4
+numba==0.66.0
+llvmlite==0.48.0
+joblib==1.5.3
+threadpoolctl==3.6.0
+patsy==1.0.3
+cloudpickle==3.1.2
+slicer==0.0.8

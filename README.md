@@ -77,6 +77,9 @@ The release-gate audit uses these drivers in addition to the ones above (protoco
 - `scripts/confirm_revised_rule.py`: revised rule on new cohorts, seeds 142-161 (`results/confirmation/`).
 - `scripts/relative_harm_gate.py`: reference-relative harm gate, re-scoring only.
 - `scripts/ktas_nurse_predictor.py`: admission models without and with the nurse triage level.
+- `scripts/make_gate_audit_figure.py`: audit summary figure and `results/gate_audit.csv`.
+
+A full rerun (`docs/REPRODUCTION.md`, versions in `docs/requirements-lock.txt`) reproduces the committed results except for the occlusion-stability values, which vary by up to about 0.006 between runs without changing any gate or verdict.
 
 The real-data scripts now include the nurse triage level as a predictor. The analysis without it was the one first specified and is kept in `results/ktas_nurse_predictor_seed.csv` (arm `without`).
 

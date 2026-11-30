@@ -1,0 +1,12 @@
+panel,set,check,count,total,mean_miss_approved,mean_miss_not_approved
+control,development,harm gate passes optimal classifier,0,20,,
+control,development,equal-weight rule approves optimal classifier,9,20,,
+control,development,revised rule passes optimal classifier,13,20,,
+control,development,revised rule fails uncalibrated network,20,20,,
+control,confirmation,harm gate passes optimal classifier,0,20,,
+control,confirmation,equal-weight rule approves optimal classifier,9,20,,
+control,confirmation,revised rule passes optimal classifier,11,20,,
+control,confirmation,revised rule fails uncalibrated network,20,20,,
+real,Admission,approved fits,9,100,0.021680216802168,0.04851246314660945
+real,Severe disposition,approved fits,58,100,0.803448275862069,0.7476190476190476
+real,Under-triage,approved fits,55,100,0.6878787878787878,0.8629629629629628
