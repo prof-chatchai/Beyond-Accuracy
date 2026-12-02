@@ -1,14 +1,15 @@
 # Reproducibility
 
-This note records exactly how the numbers in this repository are produced, what
-reproduces deterministically, and where the repository run intentionally differs
-from the manuscript prototype. The committed `results/` artifacts are the source
+This note covers the seed-42 prototype driver `run_all.py`, which produces the
+501-scenario illustration in Supplementary Section S4 of the paper. The audit
+experiments, and the script behind each table and figure, are described in
+`README.md`; their full rerun is recorded in `docs/REPRODUCTION.md`. The committed `results/` artifacts are the source
 of truth; no headline value is hardcoded in a figure or report.
 
 ## How to run
 
 ```bash
-git clone https://github.com/ChatchaiTritham/Beyond-Accuracy.git
+git clone https://github.com/prof-chatchai/Beyond-Accuracy.git
 cd Beyond-Accuracy
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -48,23 +49,19 @@ Read directly from `results/eval_results.json` and `results/*.csv`:
 - Governance verdict: **Conditional, G = 0.60** — 3 of 5 gates pass; high-tier
   calibration and harm-weighted loss fail.
 
-## What does not reproduce here (and why)
+## Relationship to the paper
 
-The repository run shares the framework, metric definitions, verdict logic, and
-the headline verdict (Conditional, G = 0.60) with the manuscript prototype, but
-uses a **different cohort, model family, and harm-weight scale**. Point estimates
-therefore differ in magnitude (e.g. harm weights 1/3/10 here vs 0.10/0.30/1.00 in
-the prototype). The qualitative findings are the same in both: calibration and
-coverage-risk degrade monotonically Low → High, and a tier-aware threshold lowers
-harm without retraining. The per-quantity differences are itemised in the
-"Relationship to the manuscript" table in `README.md`. The repository value is the
-one to rely on; the manuscript value is reported for its tuned prototype.
+These values are the ones the paper reports for the prototype in the main text and
+Supplementary Section S4 (ECE(H) 0.163, harm-weighted loss 0.992, AURC(H) 0.223,
+explanation stability 0.975, coverage 92.9%, verdict Conditional at G = 0.60).
+The prototype illustrates the verdict instrument; the evidence in the paper comes
+from the 6,000-scenario sweeps and the real-data case study.
 
 The SHAP-based `explanation_stability` step requires the `shap` package; every
 other metric depends only on NumPy, pandas, scikit-learn, and SciPy.
 
 ## Environment
 
-See `requirements.txt` for pinned dependencies. Reproduction is exact on the same
+See `docs/requirements-lock.txt` for the exact versions of the reported run. Reproduction is exact on the same
 library versions; minor last-digit drift can occur across major BLAS/scikit-learn
 versions but does not change any reported figure at the precision quoted above.

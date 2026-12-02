@@ -17,7 +17,7 @@ setup(
         "Simulation-based, harm-aware and calibration-focused pre-deployment "
         "safety evaluation framework for clinical decision support systems"
     ),
-    url="https://github.com/ChatchaiTritham/Beyond-Accuracy",
+    url="https://github.com/prof-chatchai/Beyond-Accuracy",
     packages=find_packages(where="src"),
     package_dir={"": "src"},
     python_requires=">=3.9",

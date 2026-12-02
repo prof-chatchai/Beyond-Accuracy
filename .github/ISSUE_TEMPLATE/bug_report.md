@@ -3,7 +3,7 @@ name: Bug Report
 about: Report a bug in Beyond-Accuracy
 title: "[BUG] "
 labels: bug
-assignees: ChatchaiTritham
+assignees: prof-chatchai
 ---
 
 ## Description

@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Beyond-Accuracy: Simulation-Based Safety Evaluation for Decision-Support Classifiers"
+title: "Beyond-Accuracy: code and data for 'Where Release Gates for Intelligent Decision-Support Systems Break'"
 abstract: >-
-  Companion code that recomputes, from a single fixed seed, the safety-behaviour
-  metrics and the deployment verdict reported for the Beyond-Accuracy study. The
-  repository contains the reference implementation, a deterministic seed-42
-  driver that regenerates every reported metric to committed CSVs, and the
-  figure generators.
+  Code, data and result files for the paper "Where Release Gates for Intelligent
+  Decision-Support Systems Break: A Simulation-Based Audit with a Real-Data Triage
+  Case Study". The repository contains the scenario simulator, the safety-metric
+  and certificate code, the release-gate audit experiments with positive controls,
+  the real-data emergency triage case study, and every committed result file.
 type: software
 authors:
   - given-names: Chatchai
@@ -24,12 +24,13 @@ authors:
       Department of Computer Science and Information Technology, Faculty of
       Science, Naresuan University, Phitsanulok 65000, Thailand
 license: MIT
-repository-code: "https://github.com/ChatchaiTritham/Beyond-Accuracy"
-version: 1.0.0
+repository-code: "https://github.com/prof-chatchai/Beyond-Accuracy"
+version: 2.0.0
 keywords:
-  - clinical decision support systems
-  - beyond-accuracy evaluation
-  - safety behaviour metrics
-  - simulation-based evaluation
-  - deployment readiness
-  - patient safety
+  - intelligent decision support
+  - release gates
+  - pre-deployment validation
+  - conformal prediction
+  - selective prediction
+  - distribution shift
+  - emergency triage
