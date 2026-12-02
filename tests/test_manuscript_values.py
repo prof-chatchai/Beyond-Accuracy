@@ -314,6 +314,70 @@ def _numbers(obj):
         yield obj
 
 
+# ---------------------------------------------------------------- rule trace (tab:trace)
+
+def test_rule_trace_table():
+    k = csv("ktas_primary.csv").iloc[0]
+    check(k.ece_High, 0.071, 3)
+    check(k.aurc_High, 0.195, 3)
+    check(k.harm_framework, 1.000, 3)
+    check(k.harm_baseline, 1.054, 3)
+    check(k.eta_occlusion, 0.966, 3)
+    check(k.conformal_coverage, 0.912, 3)
+    check(k.G, 0.80, 2)
+    assert k.verdict == "Approve"
+    assert k.ltt_n_cal_pos_high == 41 and str(k.ltt_certified) == "False"
+
+
+# ---------------------------------------------------------------- structural conditions (prop:structural)
+
+WEIGHTS = {"Low": 1, "Medium": 3, "High": 10}
+
+
+def never_alert_loss(name):
+    c = csv(name).set_index("tier")
+    positives = {t: round(c.loc[t, "n"] * c.loc[t, "prevalence"]) for t in WEIGHTS}
+    return positives, sum(WEIGHTS[t] * positives[t] for t in WEIGHTS) / c.loc["All", "n"]
+
+
+def test_never_alert_loss_severe():
+    # "positives fall 20/14/5 across the three tiers ... L(f0) = 0.195, below the 0.20 threshold"
+    positives, loss = never_alert_loss("ktas_cohort_severe.csv")
+    assert (positives["High"], positives["Medium"], positives["Low"]) == (20, 14, 5)
+    check(loss, 0.195, 3)
+    assert loss < 0.20
+
+
+def test_never_alert_loss_undertriage():
+    positives, loss = never_alert_loss("ktas_cohort_undertriage.csv")
+    check(loss, 0.224, 3)
+    assert loss > 0.20
+
+
+def test_bayes_harm_above_threshold():
+    o = pd.read_csv(R / "oracle_control_summary.csv", index_col=0)
+    check(o.loc["bayes_harm", "mean"], 0.73, 2)
+    assert o.loc["bayes_harm", "mean"] > 0.20
+
+
+REAL_CI = {"Admission": (0.04, 0.16), "Severe disposition": (0.48, 0.68), "Under-triage": (0.45, 0.65)}
+
+
+@pytest.mark.parametrize("outcome", sorted(REAL_CI))
+def test_gate_audit_release_intervals(outcome):
+    g = csv("gate_audit.csv")
+    row = g[g.set == outcome].iloc[0]
+    check(row.ci95_low, REAL_CI[outcome][0], 2)
+    check(row.ci95_high, REAL_CI[outcome][1], 2)
+
+
+def test_gate_audit_interval_example():
+    g = csv("gate_audit.csv")
+    row = g[(g.set == "development") & (g.check == "revised rule passes optimal classifier")].iloc[0]
+    check(row.ci95_low, 0.41, 2)
+    check(row.ci95_high, 0.85, 2)
+
+
 # ---------------------------------------------------------------- tables included verbatim
 
 @pytest.mark.parametrize("name", ["ktas_table.tex", "synthetic_tier_guarantees_table.tex",
