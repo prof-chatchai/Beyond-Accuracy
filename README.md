@@ -85,6 +85,8 @@ python scripts/compare_results.py <reference-results-dir> results   # compare a 
 python -m pytest -q tests              # regression tests
 ```
 
+`tests/test_manuscript_values.py` holds every value printed in the paper's main tables and abstract and checks it against the committed result files (to half a unit in the last printed digit). It reads `results/` only and runs in seconds.
+
 `docs/REPRODUCTION.md` records a full rerun of commit `bcdda35` from a clean clone (Python 3.11, versions in `docs/requirements-lock.txt`). The one stale file it found, `results/confirmation/safety_first_verdict_seed.csv`, was replaced by the rerun output in the next commit. Every other difference is in the occlusion explanation-stability values of the real-data random forest, at most 0.006, and no gate decision or verdict changes. Those committed values came from parallel tree prediction, whose summation order varied between runs. `scripts/ktas_case_study.py` now predicts single-threaded, so reruns agree with each other but may still differ from the committed values by that amount.
 
 `docs/PROTOCOL.md` was written before the audit experiments were run. It records the two evaluation errors corrected in November 2026 (test-fold size in the coverage veto; cohort and split of the Bayes-optimal control). `tests/test_gate_audit.py` guards both corrections.
